@@ -229,6 +229,12 @@ variable "SSH_BASTION_PASSWORD" {
   description = "(Optional) The password to use when connecting to the bastion host via SSH."
 }
 
+variable "ALLOWED_INBOUND_IP_ADDRESSES" {
+  type        = list(string)
+  default     = []
+  description = "(Optional) IP addresses, CIDR blocks or hostnames that can connect to the Packer builder VM. Leave empty to allow any address."
+}
+
 # Set up local variables used by provisioners.
 locals {
   image_uuid      = uuidv4()
@@ -256,6 +262,7 @@ source "azure-arm" "Image_Builder" {
   virtual_network_name                = "${var.VIRTUAL_NETWORK_NAME}"
   virtual_network_resource_group_name = "${var.VIRTUAL_NETWORK_RESOURCE_GROUP}"
   virtual_network_subnet_name         = "${var.SUBNET_NAME}"
+  allowed_inbound_ip_addresses        = var.ALLOWED_INBOUND_IP_ADDRESSES
 
   # Assigning a Public IP to the Packer Builder VM for internet connectivity
   private_virtual_network_with_public_ip = "true"
@@ -328,9 +335,7 @@ build {
       "MATLAB_ROOT=/usr/local/matlab"
     ]
     expect_disconnect = true
-    # Time for the machine to come back after the reboot in install-ubuntu-desktop.sh.
-    start_retry_timeout = "10m"
-    scripts             = "${local.build_scripts}"
+    scripts           = "${local.build_scripts}"
   }
 
   provisioner "shell" {

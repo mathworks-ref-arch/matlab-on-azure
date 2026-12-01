@@ -208,7 +208,7 @@
     "publisher": "mathworks-inc",
     "offer": "matlab-ref-arch-18a-v1-linux-disk",
     "sku": "matlab-ref-arch-r2026b-vm-linux-sku",
-    "version": "20262.1.1294834",
+    "version": "20262.3.1436254",
     "imageReference": {
       "publisher": "[variables('publisher')]",
       "offer": "[variables('offer')]",
